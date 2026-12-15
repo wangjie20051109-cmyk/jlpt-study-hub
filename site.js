@@ -11,7 +11,7 @@ window.JLPT_SITE={
   safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
   read(key,otherwise){try{const x=JSON.parse(localStorage.getItem(key)||'null');return x==null?otherwise:x}catch(e){return otherwise}},
   write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}},
-  day(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')},
+  day(date=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)},
   speak(value,rate=.88){window.JLPT_STUDY?.play(value,{rate,report(message){
     const status=document.getElementById('word-audio-status');
     if(status)status.textContent=message;
