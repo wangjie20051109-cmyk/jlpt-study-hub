@@ -6,9 +6,6 @@ const { safe, rich } = H;
 const tasks = [
   ['words', '词汇', 'あ', 'red', '学习 3 个 N2 单词'],
   ['grammar', '语法', '文', 'purple', '做 1 题，核对四个选项'],
-  ['listening', '听力', '耳', 'blue', '先听再答，最后核对原文'],
-  ['reading', '阅读', '読', 'green', '读 1 篇短文，定位关键句'],
-  ['speaking', '今日好き口语', '話', 'pink', '听一句、跟读、换场景说'],
   ['review', '错题复习', '↻', 'gold', '重做已到期的错题']
 ];
 const links = {
