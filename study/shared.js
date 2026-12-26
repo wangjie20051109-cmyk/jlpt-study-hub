@@ -68,7 +68,7 @@
     チーム: 'team', チェック: 'check', チャンス: 'chance', テスト: 'test',
     データ: 'data', デート: 'date', トラブル: 'trouble', ニュース: 'news', バス: 'bus', バイト: 'Arbeit（德语） · part-time job',
     パソコン: 'personal computer', パン: 'pão（葡萄牙语） · bread', ビール: 'bier（荷兰语） · beer',
-    プラン: 'plan', プロジェクト: 'project', ホテル: 'hotel', マスク: 'mask', ミス: 'miss',
+    プラン: 'plan', プロジェクト: 'project', ホテル: 'hotel', マスク: 'mask', ミス: 'miss（英语：未击中/错过；日语中常指 mistake＝失误、错误）',
     モデル: 'model', メール: 'mail', メモ: 'memo', メンバー: 'member', ページ: 'page', プレゼント: 'present',
     レストラン: 'restaurant', レポート: 'report', ボランティア: 'volunteer', ポイント: 'point'
   };
