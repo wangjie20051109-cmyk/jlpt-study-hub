@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>中国考生易错点 · JLPT Study Hub</title>
+<link rel="stylesheet" href="./site.css?v=study-loop1">
+<style>
+.pit-hero{background:linear-gradient(115deg,#fff1ec 0,#fff 68%,#f2f7f5 100%);border-color:#f3e7e2}
+.pit-progress{display:flex;align-items:center;gap:14px;margin-top:16px}
+.pit-progress .bar{flex:1}
+.pit-progress strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pit-filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.pit-filters button{border:1px solid #e6eaf1;border-radius:99px;padding:8px 16px;background:#fff;color:#6c7787;font-weight:700;min-height:44px}
+.pit-filters button.active{border-color:#f4b4ad;background:#fff1ef;color:#dd271b}
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pit-card{display:flex;flex-direction:column;gap:10px}
+.pit-card.done{border-color:#bfe3d4;background:#fbfefc}
+.pit-top{display:flex;align-items:center;gap:8px}
+.pit-top h3{margin:0;flex:1}
+.pit-cat{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.cat-助词{color:#a52e29;background:#ffede9}.cat-语法{color:#59438f;background:#f0eaff}
+.cat-词汇{color:#176a57;background:#e3f4ee}.cat-听力{color:#24599a;background:#e8f1ff}
+.pit-ex{border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.9}
+.pit-ex[lang="ja"]{overflow-wrap:anywhere}
+.pit-ex rt{font-size:.55em;color:#7c8796}
+.pit-wrong{background:#fff1ef;color:#8c2b22}
+.pit-right{background:#eef8f3;color:#14532d}
+.pit-ex b.mark{font-weight:900}
+.pit-why{display:none;border-top:1px dashed var(--line);padding-top:10px}
+.pit-card.open .pit-why{display:block}
+.pit-why p{margin:0 0 8px;font-size:14px;color:#3c4657}
+.pit-why p b{display:inline-block;min-width:3.2em;color:var(--reddeep)}
+.pit-actions{display:flex;gap:8px;margin-top:auto}
+.pit-actions .btn{flex:1}
+.pit-actions .btn.mastered{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:640px){.pit-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <a class="back" href="./" aria-label="返回首页">‹</a>
+    <a class="brand" href="./"><span class="brandmark" aria-hidden="true">日</span>
+      <span><strong>JLPT Study Hub</strong><small>中国考生易错点</small></span></a>
+  </header>
+
+  <section class="hero pit-hero">
+    <p class="eyebrow">N2 / N3 · 中文母语者专区</p>
+    <h1>中国考生易错点</h1>
+    <p>20 个最容易被中文带偏的坑。每张卡先看错句和对句，自己想一想，再点开「线索 · 规则 · 易错点」三层解析。</p>
+    <div class="pit-progress">
+      <div class="bar" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="pit-bar-wrap"><i id="pit-bar"></i></div>
+      <strong id="pit-count">已掌握 0 / 20</strong>
+    </div>
+  </section>
+
+  <nav class="pit-filters" id="pit-filters" aria-label="按分类筛选">
+    <button type="button" data-cat="全部" class="active">全部</button>
+    <button type="button" data-cat="助词">助词</button>
+    <button type="button" data-cat="语法">语法</button>
+    <button type="button" data-cat="词汇">词汇</button>
+    <button type="button" data-cat="听力">听力</button>
+  </nav>
+
+  <section class="pit-grid" id="pit-grid" aria-label="易错点卡片"></section>
+  <p class="empty" id="pit-empty" hidden>这个分类下暂时没有卡片。</p>
+  <p class="notice">自编例句，非 JLPT 官方试题。掌握状态保存在当前浏览器。</p>
+</main>
+
+<script>
+"use strict";
+const CARDS = [
+{id:"ame",cat:"助词",title:"被害被动：雨に降られる",
+ wrong:"✗ <ruby>雨<rt>あめ</rt></ruby><b class='mark'>が</b><ruby>降<rt>ふ</rt></ruby>られて、<ruby>服<rt>ふく</rt></ruby>がぬれてしまった。",
+ right:"✓ <ruby>雨<rt>あめ</rt></ruby><b class='mark'>に</b><ruby>降<rt>ふ</rt></ruby>られて、<ruby>服<rt>ふく</rt></ruby>がぬれてしまった。",
+ clue:"主语是没写出来的「我」，雨是给我添麻烦的一方。",
+ rule:"别人或自然的动作给我带来麻烦，用受害被动；带来麻烦的一方用「に」：雨に降られる。",
+ trap:"中文说「下雨」，就想用「雨が」。可「雨」只能配主动的「降る」，一旦变被动，雨就降级成「に」标记的施事。"},
+{id:"ha-ga",cat:"助词",title:"は vs が：新信息用が",
+ wrong:"✗ だれ<b class='mark'>は</b>来ましたか。— <ruby>田中<rt>たなか</rt></ruby>さん<b class='mark'>は</b>来ました。",
+ right:"✓ だれ<b class='mark'>が</b>来ましたか。— <ruby>田中<rt>たなか</rt></ruby>さん<b class='mark'>が</b>来ました。",
+ clue:"疑问词做主语、回答里第一次出现的人，都是「新信息」。",
+ rule:"话题（已知）用「は」，焦点/新信息用「が」。疑问词主语永远用「が」。",
+ trap:"中文没有这个区别，容易全程用「は」。记住：问「谁/什么」时，答句主语一定是「が」。"},
+{id:"tara-nara",cat:"语法",title:"たら vs なら：假设的时机",
+ wrong:"✗ <ruby>日本<rt>にほん</rt></ruby>へ<b class='mark'>行ったら</b>、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>りたいです。（还没决定去不去）",
+ right:"✓ <ruby>日本<rt>にほん</rt></ruby>へ<b class='mark'>行くなら</b>、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>りたいです。",
+ clue:"「たら」是事情发生之后；「なら」是针对对方的话题提建议。",
+ rule:"たら＝如果…之后（时间顺序）；なら＝如果是…的话（就话题给建议/判断）。",
+ trap:"中文「如果」一个词全包。听到对方说要去日本，你接话建议，用「なら」不用「たら」。"},
+{id:"joken",cat:"语法",title:"条件形四兄弟 ば・たら・なら・と",
+ wrong:"✗ <ruby>春<rt>はる</rt></ruby>に<b class='mark'>なれば</b>、<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>きます。（叙述自然规律时不自然）",
+ right:"✓ <ruby>春<rt>はる</rt></ruby>に<b class='mark'>なると</b>、<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>きます。",
+ clue:"必然发生的自然规律、机器操作结果，用「と」。",
+ rule:"と＝一…就…（必然）；ば＝一般条件；たら＝个别假设/之后；なら＝话题假设。后句是意志/命令时不能用「と」。",
+ trap:"四个都译「如果」。考试常考「と」后面不能接「〜てください/〜ましょう」。"},
+{id:"teshimau",cat:"语法",title:"〜てしまう：遗憾还是完成",
+ wrong:"✗ <ruby>宿題<rt>しゅくだい</rt></ruby>を<b class='mark'>してしまいました</b>。（只想平淡报告做完了）",
+ right:"✓ <ruby>宿題<rt>しゅくだい</rt></ruby>を<b class='mark'>しました</b>。／ <ruby>財布<rt>さいふ</rt></ruby>を<ruby>落<rt>お</rt></ruby>として<b class='mark'>しまいました</b>。（遗憾）",
+ clue:"「てしまう」自带情绪：要么遗憾，要么「彻底做完」的强调。",
+ rule:"〜てしまう＝①不小心/遗憾 ②完全做完。平淡陈述用普通过去式。",
+ trap:"中文「把作业做完了」很平淡，日语加「てしまう」听起来像出了什么事。口语缩略形「〜ちゃう」同理。"},
+{id:"jita",cat:"词汇",title:"自動詞/他動詞：開く vs 開ける",
+ wrong:"✗ <ruby>窓<rt>まど</rt></ruby>を<b class='mark'>開きました</b>。",
+ right:"✓ <ruby>窓<rt>まど</rt></ruby>を<b class='mark'>開けました</b>。／ <ruby>窓<rt>まど</rt></ruby>が<b class='mark'>開きました</b>。",
+ clue:"有「を」就要他动词；主语自己变化用自动词配「が」。",
+ rule:"開く（自动・が）/開ける（他动・を）；閉まる/閉める、始まる/始める、集まる/集める同理。",
+ trap:"中文「开」一个字。看到「を」先想他动词，看到「が＋变化」想自动词，这是阅读题的送分线索。"},
+{id:"kanji-yomi",cat:"词汇",title:"漢字读音陷阱：行く vs 行う",
+ wrong:"✗ <ruby>式<rt>しき</rt></ruby>を<ruby>行<rt>い</rt></ruby>います。（读成「い」）",
+ right:"✓ <ruby>式<rt>しき</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。／ <ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+ clue:"「行う」是举行、实施；「行く」才是去。送假名不同，词完全不同。",
+ rule:"行く（いく）去；行う（おこなう）举行。類似：生まれる/生きる、開く（あく/ひらく）。",
+ trap:"用中文读音猜日语读音最危险。把汉字和日语读音直接绑定，别在脑子里先转成中文。"},
+{id:"wake",cat:"语法",title:"〜わけではない：部分否定",
+ wrong:"✗ <ruby>日本語<rt>にほんご</rt></ruby>が<b class='mark'>嫌いなわけではありません</b>。（想说「不是不喜欢」时绕晕）",
+ right:"✓ <ruby>日本語<rt>にほんご</rt></ruby>が<ruby>嫌<rt>きら</rt></ruby>い<b class='mark'>なわけではありません</b>。＝不是讨厌日语（只是难）。",
+ clue:"「わけではない」否定的是「整个说法」，留有余地。",
+ rule:"〜わけではない＝并不是…（部分否定）；全否定用普通否定形。",
+ trap:"中文「并不是」语气弱，日语这个句型在阅读里常是作者真正立场：先否定极端说法，再给中间结论。"},
+{id:"chigainai",cat:"语法",title:"〜に違いない：确信推测",
+ wrong:"✗ <ruby>彼<rt>かれ</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby><b class='mark'>に違いません</b>。（想说「他不是学生」）",
+ right:"✓ <ruby>彼<rt>かれ</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby><b class='mark'>に違いない</b>。＝他一定是学生。",
+ clue:"「に違いない」是固定句型，整体表示「一定是」，不是「没有区别」。",
+ rule:"普通形＋に違いない＝一定…；确信度高于「かもしれない」，接近「はずだ」但更主观。",
+ trap:"按字面拆成「違い＋ない」必错。这类固定句型要整块记，不要逐字翻译。"},
+{id:"keigo",cat:"语法",title:"敬語方向：尊敬 vs 谦让",
+ wrong:"✗ <ruby>先生<rt>せんせい</rt></ruby>が<ruby>資料<rt>しりょう</rt></ruby>を<b class='mark'>拝見しました</b>。",
+ right:"✓ <ruby>先生<rt>せんせい</rt></ruby>が<ruby>資料<rt>しりょう</rt></ruby>を<b class='mark'>ご覧になりました</b>。／ <ruby>私<rt>わたし</rt></ruby>が<b class='mark'>拝見しました</b>。",
+ clue:"抬高对方动作用尊敬语，压低自己动作用谦让语。",
+ rule:"見る→ご覧になる（尊敬）/拝見する（谦让）；行く→いらっしゃる/参る；言う→おっしゃる/申す。",
+ trap:"中文敬语不分方向。做题先看主语是谁：主语是对方用尊敬，主语是我方用谦让。"},
+{id:"juju",cat:"语法",title:"授受表現：あげる・くれる・もらう",
+ wrong:"✗ <ruby>友達<rt>ともだち</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<b class='mark'>あげました</b>。",
+ right:"✓ <ruby>友達<rt>ともだち</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<b class='mark'>くれました</b>。／ <ruby>私<rt>わたし</rt></ruby>は<ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<b class='mark'>もらいました</b>。",
+ clue:"东西流向「我」这边，用「くれる」；我主动接受，用「もらう」。",
+ rule:"あげる＝我/别人给别人（不朝向我）；くれる＝别人给我/我方；もらう＝我从别人那里得到。",
+ trap:"中文「给」不分方向。记住箭头：只要终点是「我」，あげる就出局。"},
+{id:"souda",cat:"语法",title:"〜そうだ 的两种意思",
+ wrong:"✗ <ruby>天気予報<rt>てんきよほう</rt></ruby>によると、<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<b class='mark'>そうです</b>。（传闻却用了样态接续）",
+ right:"✓ <ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る<b class='mark'>そうです</b>。（传闻）／ <ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<b class='mark'>そうです</b>。（看天色，样态）",
+ clue:"接续决定意思：普通形＋そうだ＝听说；ます形词干＋そうだ＝看起来要…。",
+ rule:"降るそうだ（传闻，常配「によると」）；降りそうだ（样态，亲眼判断）。",
+ trap:"中文都译「好像/听说」。考试只看接续：动词原形后面是传闻，去掉ます是样态。"},
+{id:"youni",cat:"语法",title:"〜ようになる vs 〜ことになる",
+ wrong:"✗ <ruby>来月<rt>らいげつ</rt></ruby>から<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>転勤<rt>てんきん</rt></ruby>する<b class='mark'>ようになりました</b>。",
+ right:"✓ <ruby>来月<rt>らいげつ</rt></ruby>から<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>転勤<rt>てんきん</rt></ruby>する<b class='mark'>ことになりました</b>。／ <ruby>日本語<rt>にほんご</rt></ruby>が<ruby>話<rt>はな</rt></ruby>せる<b class='mark'>ようになりました</b>。",
+ clue:"能力/状态自然变化用「ようになる」；组织决定、安排用「ことになる」。",
+ rule:"〜ようになる＝变得能…；〜ことになる＝决定了…（外部决定）。自己决定是「ことにする」。",
+ trap:"中文都说「变成/定下来」。调动、开会日期这类「被决定」的事，一律ことになる。"},
+{id:"choon",cat:"听力",title:"長音听力陷阱：おばさん vs おばあさん",
+ wrong:"✗ 听成 <ruby>小母<rt>おば</rt></ruby>さん（阿姨），其实是 <ruby>祖母<rt>おばあ</rt></ruby>さん（奶奶）。",
+ right:"✓ おばさん＝阿姨；おばあさん＝奶奶。長音多一拍，辈分差一代。",
+ clue:"听力里长音决定词义：ビル（大楼）/ビール（啤酒）、ゆき（雪）/ゆうき（勇气）。",
+ rule:"长音占一拍，要数拍子听。类似：ここ（这里）/こうこう（高中）。",
+ trap:"中文没有长短音对立，耳朵会自动忽略。跟读时故意把长音拉满一拍，听力才分得开。"},
+{id:"sokuon",cat:"听力",title:"促音听力陷阱：きて vs きって",
+ wrong:"✗ 听成 <ruby>来<rt>き</rt></ruby>て（来），其实是 <ruby>切手<rt>きって</rt></ruby>（邮票）。",
+ right:"✓ きて＝来；きって＝邮票。促音「っ」停顿一拍。",
+ clue:"促音是「憋住一拍」：がっこう（学校）、ずっと（一直）、しっかり（好好地）。",
+ rule:"「っ」占一拍但不发音。听的时候数节奏，少一拍就是另一个词。",
+ trap:"中文入声消失了，对停顿不敏感。听力题常在促音处设选项，听到停顿先在心里打拍。"},
+{id:"katakana",cat:"词汇",title:"カタカナ語假朋友：マンション",
+ wrong:"✗ マンション＝豪宅（mansion）。",
+ right:"✓ マンション＝普通公寓楼；一戸建て＝独栋房子；アパート＝木造小公寓。",
+ clue:"外来语进了日语常变义：コンセント＝插座（不是同意）、クレーム＝投诉（不是索赔主张）。",
+ rule:"マンション（公寓）/スマート（苗条）/テンション（情绪高涨）/カンニング（作弊）。",
+ trap:"用英语原义猜必错一半。片假名词当生词重新记，别当英语。"},
+{id:"tabakari",cat:"语法",title:"〜たばかり vs 〜たところ",
+ wrong:"✗ <ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いた<b class='mark'>ばかりです</b>。（强调「就在刚才」时不贴切）",
+ right:"✓ <ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いた<b class='mark'>ところです</b>。／ <ruby>先月<rt>せんげつ</rt></ruby><ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<b class='mark'>ばかりです</b>。",
+ clue:"「ところ」是时间点上的刚刚；「ばかり」是说话人主观觉得没多久。",
+ rule:"〜たところ＝刚刚…（客观、常配「今」）；〜たばかり＝才…不久（主观，可隔几周）。",
+ trap:"中文都说「刚」。看到「今」选ところ，看到「先月/去年」还能用ばかり。"},
+{id:"teoku",cat:"语法",title:"〜ておく：事先准备",
+ wrong:"✗ <ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、ホテルを<b class='mark'>予約しました</b>。（少了「提前准备好」的语气）",
+ right:"✓ <ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、ホテルを<b class='mark'>予約しておきました</b>。",
+ clue:"为了将来方便提前做完，就是「ておく」；口语缩略「とく」。",
+ rule:"〜ておく＝事先…好；〜ておいてください＝请先…好。保持状态也用它：窓を開けておく。",
+ trap:"中文「先订好」里的「好」就是ておく。听力里「〜ときます」是它的缩略，别听成别的词。"},
+{id:"tearu",cat:"语法",title:"〜てある vs 〜ている",
+ wrong:"✗ <ruby>壁<rt>かべ</rt></ruby>に<ruby>絵<rt>え</rt></ruby>が<ruby>掛<rt>か</rt></ruby>けて<b class='mark'>います</b>。（强调有人挂的结果时）",
+ right:"✓ <ruby>壁<rt>かべ</rt></ruby>に<ruby>絵<rt>え</rt></ruby>が<ruby>掛<rt>か</rt></ruby>けて<b class='mark'>あります</b>。／ <ruby>彼<rt>かれ</rt></ruby>は<ruby>絵<rt>え</rt></ruby>を<ruby>掛<rt>か</rt></ruby>けて<b class='mark'>います</b>。（动作进行）",
+ clue:"他动词＋てある＝有人做完留下的结果状态，主语用「が」。",
+ rule:"〜てある（结果存续，が）；〜ている（进行/状态）。自動詞＋ている表结果：ドアが開いている。",
+ trap:"中文「墙上挂着画」一个「着」全包。日语先分自他：他动词结果用てある，自动词结果用ている。"},
+{id:"hazu-beki",cat:"语法",title:"〜はず vs 〜べき",
+ wrong:"✗ <ruby>学生<rt>がくせい</rt></ruby>は<ruby>勉強<rt>べんきょう</rt></ruby>する<b class='mark'>はずです</b>。（想说「应该学习」的义务）",
+ right:"✓ <ruby>学生<rt>がくせい</rt></ruby>は<ruby>勉強<rt>べんきょう</rt></ruby>する<b class='mark'>べきです</b>。／ <ruby>彼<rt>かれ</rt></ruby>は<ruby>今日<rt>きょう</rt></ruby><ruby>来<rt>く</rt></ruby>る<b class='mark'>はずです</b>。（按理说会来）",
+ clue:"「はず」是推理「按理应该」；「べき」是道义「理应去做」。",
+ rule:"〜はずだ＝照理说…；〜べきだ＝应该…（义务/劝告）。はずがない＝不可能。",
+ trap:"中文「应该」两义混在一起。能换成「按道理推测」用はず，能换成「必须做」用べき。"}
+];
+
+const KEY = "pitfalls-mastered-v1";
+let mastered = new Set();
+try { mastered = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { mastered = new Set(); }
+let filter = "全部";
+const grid = document.getElementById("pit-grid");
+const empty = document.getElementById("pit-empty");
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify([...mastered])); } catch (e) {} }
+function progress() {
+  const n = CARDS.filter(c => mastered.has(c.id)).length;
+  document.getElementById("pit-count").textContent = "已掌握 " + n + " / " + CARDS.length;
+  document.getElementById("pit-bar").style.width = (n / CARDS.length * 100) + "%";
+  document.getElementById("pit-bar-wrap").setAttribute("aria-valuenow", n);
+  document.getElementById("pit-bar-wrap").setAttribute("aria-valuemax", CARDS.length);
+}
+function render() {
+  grid.innerHTML = "";
+  const list = CARDS.filter(c => filter === "全部" || c.cat === filter);
+  empty.hidden = list.length > 0;
+  for (const c of list) {
+    const done = mastered.has(c.id);
+    const el = document.createElement("article");
+    el.className = "card pit-card" + (done ? " done" : "");
+    el.innerHTML =
+      '<div class="pit-top"><h3></h3><span class="pit-cat cat-' + c.cat + '">' + c.cat + "</span></div>" +
+      '<p class="pit-ex pit-wrong" lang="ja">' + c.wrong + "</p>" +
+      '<p class="pit-ex pit-right" lang="ja">' + c.right + "</p>" +
+      '<div class="pit-why"><p><b>线索</b>' + c.clue + "</p><p><b>规则</b>" + c.rule +
+      "</p><p><b>易错点</b>" + c.trap + "</p></div>" +
+      '<div class="pit-actions">' +
+      '<button type="button" class="btn small ghost" data-act="why" aria-expanded="false">看解析</button>' +
+      '<button type="button" class="btn small' + (done ? " mastered" : "") + '" data-act="done" aria-pressed="' + done + '">' +
+      (done ? "✓ 已掌握" : "标为已掌握") + "</button></div>";
+    el.querySelector("h3").textContent = c.title;
+    el.querySelector('[data-act="why"]').addEventListener("click", ev => {
+      const open = el.classList.toggle("open");
+      ev.currentTarget.setAttribute("aria-expanded", open);
+      ev.currentTarget.textContent = open ? "收起解析" : "看解析";
+    });
+    el.querySelector('[data-act="done"]').addEventListener("click", () => {
+      if (mastered.has(c.id)) mastered.delete(c.id); else mastered.add(c.id);
+      save(); progress(); render();
+    });
+    grid.appendChild(el);
+  }
+}
+document.getElementById("pit-filters").addEventListener("click", ev => {
+  const btn = ev.target.closest("button[data-cat]");
+  if (!btn) return;
+  filter = btn.dataset.cat;
+  document.querySelectorAll("#pit-filters button").forEach(b => b.classList.toggle("active", b === btn));
+  render();
+});
+progress(); render();
+</script>
+</body>
+</html>
