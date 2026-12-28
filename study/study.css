@@ -70,3 +70,40 @@ html.study-no-furigana rt,html.study-no-furigana .study-reading{display:none!imp
  .study-shell .section-title .btn{padding-inline:11px;font-size:13px}
  .study-header .brand strong{font-size:16px}
 }
+
+/* === 2026-12-28 polish layer === */
+.study-hero{border-radius:26px;box-shadow:var(--shadow)}
+.study-hero-progress{border-radius:18px;box-shadow:inset 0 1px 0 #fff}
+.study-hero-progress progress{height:12px;border-radius:99px;overflow:hidden}
+.study-task,.study-link{transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s;background:var(--paper);border:1px solid var(--line)}
+.study-task:hover,.study-link:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:#f0d5cf}
+.study-task:active,.study-link:active{transform:scale(.985)}
+.study-icon{box-shadow:inset 0 -3px 0 #0000000d}
+.study-calendar span{padding:7px 0;border-radius:11px}
+.study-option{transition:border-color .18s,background .18s,transform .15s var(--ease)}
+.study-option:hover{border-color:#b9c9de}
+.study-option:active{transform:scale(.99)}
+.study-feedback{border-radius:14px}
+.study-more a{padding:0 2px;border-radius:8px}
+.study-more a:hover{color:var(--red)}
+@media(prefers-color-scheme:dark){
+.study-hero{background:linear-gradient(115deg,#2c211e 0,#1d232e 68%,#1b2a26 100%);border-color:#3a2d2a}
+.study-hero p:not(.eyebrow){color:#b7c2d1}
+.study-hero-progress{background:#232b37;border-color:#333d4b;color:#aeb9c8;box-shadow:none}
+.study-hero-progress strong{color:#f0f3f8}
+.study-task small,.study-link small{color:#a7b1c0}
+.study-task>span:last-child,.study-link b{color:#aeb9c8}
+.study-calendar span{background:#242c38;color:#a7b1c0}
+.study-calendar .active{background:#17352b;color:#7fd8b8}
+.study-option{background:#232b37;color:#e8ecf2;border-color:#333d4b}
+.study-option small{color:#a7b1c0}
+.study-option[aria-pressed="true"]{background:#22334d;border-color:#4a6ea3}
+.study-option.right{background:#17352b;border-color:#2f7a5e}
+.study-option.wrong{background:#3a2222;border-color:#8a4444}
+.study-paper{background:#222a36}
+.study-feedback{background:#1f2c3d}
+.study-filters select,.study-study-card select{background:#232b37;color:#e8ecf2;border-color:#3a4555}
+.study-more a{color:#9db8dd}
+.tone-red{background:#3a2320}.tone-purple{background:#2c2545}.tone-green{background:#17352b}.tone-gold{background:#3a2f18}.tone-blue{background:#1f3049}.tone-pink{background:#3a2230}
+}
+@media(prefers-reduced-motion:reduce){.study-task,.study-link,.study-option{transition:none}.study-task:hover,.study-link:hover{transform:none}}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fa">
 <title>中国考生易错点 · JLPT Study Hub</title>
-<link rel="stylesheet" href="./site.css?v=study-loop1">
+<link rel="stylesheet" href="./site.css?v=polish1228">
 <style>
 .pit-hero{background:linear-gradient(115deg,#fff1ec 0,#fff 68%,#f2f7f5 100%);border-color:#f3e7e2}
 .pit-progress{display:flex;align-items:center;gap:14px;margin-top:16px}
@@ -36,6 +36,22 @@
 .pit-actions .btn{flex:1}
 .pit-actions .btn.mastered{background:var(--green);border-color:var(--green);color:#fff}
 @media(max-width:640px){.pit-grid{grid-template-columns:1fr}}
+
+.pit-card{transition:transform .2s cubic-bezier(.22,.8,.32,1),box-shadow .2s,border-color .2s}
+.pit-card:hover{transform:translateY(-2px);box-shadow:0 4px 10px #26334b12,0 20px 44px #26334b1a}
+.pit-filters button{transition:all .18s}
+.pit-filters button.active{box-shadow:0 4px 14px #ed25191f}
+@media(prefers-color-scheme:dark){
+.pit-hero{background:linear-gradient(115deg,#2c211e 0,#1d232e 68%,#1b2a26 100%);border-color:#3a2d2a}
+.pit-filters button{background:#232b37;color:#a7b1c0;border-color:#333d4b}
+.pit-filters button.active{background:#3a2320;color:#ff9d8f;border-color:#6b3530}
+.pit-card.done{background:#182420;border-color:#2f7a5e}
+.pit-wrong{background:#3a2222;color:#ffb4a8}
+.pit-right{background:#17352b;color:#8fe3c0}
+.pit-why p{color:#c3ccd9}
+.cat-助词{background:#3a2320}.cat-语法{background:#2c2545}.cat-词汇{background:#17352b}.cat-听力{background:#1f3049}
+}
+@media(prefers-reduced-motion:reduce){.pit-card{transition:none}.pit-card:hover{transform:none}}
 </style>
 </head>
 <body>
